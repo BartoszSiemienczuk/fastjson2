@@ -31,6 +31,10 @@ final class FieldReaderDouble<T, V>
 
     @Override
     public void accept(T object, Object value) {
+        if (value == null && (features & JSONReader.Feature.IgnoreSetNullValue.mask) != 0) {
+            return;
+        }
+
         propertyAccessor.setObject(object, value);
     }
 
@@ -48,6 +52,10 @@ final class FieldReaderDouble<T, V>
         }
 
         if (value == null && defaultValue != null) {
+            return;
+        }
+
+        if (value == null && (features & JSONReader.Feature.IgnoreSetNullValue.mask) != 0) {
             return;
         }
 

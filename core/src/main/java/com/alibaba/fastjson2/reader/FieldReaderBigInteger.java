@@ -41,11 +41,19 @@ final class FieldReaderBigInteger<T>
                 throw ex;
             }
         }
+        if (value == null && (features & JSONReader.Feature.IgnoreSetNullValue.mask) != 0) {
+            return;
+        }
+
         propertyAccessor.setObject(object, value);
     }
 
     @Override
     public void accept(T object, Object value) {
+        if (value == null && (features & JSONReader.Feature.IgnoreSetNullValue.mask) != 0) {
+            return;
+        }
+
         propertyAccessor.setObject(object, value);
     }
 

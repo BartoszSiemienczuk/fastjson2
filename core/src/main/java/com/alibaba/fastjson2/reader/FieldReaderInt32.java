@@ -31,6 +31,9 @@ final class FieldReaderInt32<T, V>
 
     @Override
     public void accept(T object, Object value) {
+        if (value == null && (features & JSONReader.Feature.IgnoreSetNullValue.mask) != 0) {
+            return;
+        }
         propertyAccessor.setObject(object, value);
     }
 
@@ -47,6 +50,9 @@ final class FieldReaderInt32<T, V>
             }
         }
 
+        if (value == null && (features & JSONReader.Feature.IgnoreSetNullValue.mask) != 0) {
+            return;
+        }
         propertyAccessor.setObject(object, value);
     }
 

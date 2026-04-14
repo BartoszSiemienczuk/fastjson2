@@ -69,6 +69,9 @@ final class FieldReaderDate<T>
 
     @Override
     protected void accept(T object, Date value) {
+        if (value == null && (features & JSONReader.Feature.IgnoreSetNullValue.mask) != 0) {
+            return;
+        }
         propertyAccessor.setObject(object, value);
     }
 

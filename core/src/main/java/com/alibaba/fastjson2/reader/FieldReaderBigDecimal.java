@@ -29,6 +29,10 @@ final class FieldReaderBigDecimal<T, V>
 
     @Override
     public void accept(T object, Object value) {
+        if (value == null && (features & JSONReader.Feature.IgnoreSetNullValue.mask) != 0) {
+            return;
+        }
+
         propertyAccessor.setObject(object, value);
     }
 
@@ -43,6 +47,10 @@ final class FieldReaderBigDecimal<T, V>
             } else {
                 throw e;
             }
+        }
+
+        if (fieldValue == null && (features & JSONReader.Feature.IgnoreSetNullValue.mask) != 0) {
+            return;
         }
 
         propertyAccessor.setObject(object, fieldValue);

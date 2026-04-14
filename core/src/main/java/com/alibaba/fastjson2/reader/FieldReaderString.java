@@ -73,6 +73,10 @@ final class FieldReaderString<T, V>
             schema.assertValidate(fieldValue);
         }
 
+        if (fieldValue == null && (features & JSONReader.Feature.IgnoreSetNullValue.mask) != 0) {
+            return;
+        }
+
         try {
             propertyAccessor.setObject(object, fieldValue);
         } catch (Exception e) {
@@ -102,6 +106,10 @@ final class FieldReaderString<T, V>
             schema.assertValidate(fieldValue);
         }
 
+        if (fieldValue == null && (features & JSONReader.Feature.IgnoreSetNullValue.mask) != 0) {
+            return;
+        }
+
         try {
             propertyAccessor.setObject(object, fieldValue);
         } catch (Exception e) {
@@ -129,6 +137,10 @@ final class FieldReaderString<T, V>
 
         if (schema != null) {
             schema.assertValidate(fieldValue);
+        }
+
+        if (fieldValue == null && (features & JSONReader.Feature.IgnoreSetNullValue.mask) != 0) {
+            return;
         }
 
         try {

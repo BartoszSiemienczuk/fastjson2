@@ -27,6 +27,9 @@ final class FieldReaderAtomicLong<T>
 
     @Override
     public void accept(T object, Object value) {
+        if (value == null && (features & JSONReader.Feature.IgnoreSetNullValue.mask) != 0) {
+            return;
+        }
         if (readOnly) {
             if (value != null) {
                 AtomicLong atomic = (AtomicLong) propertyAccessor.getObject(object);

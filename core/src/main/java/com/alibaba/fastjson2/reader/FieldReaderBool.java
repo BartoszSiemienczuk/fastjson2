@@ -32,8 +32,11 @@ final class FieldReaderBool<T, V>
 
     @Override
     public void accept(T object, Object value) {
-        propertyAccessor.setObject(object,
-                TypeUtils.toBoolean(value));
+        Boolean fieldValue = TypeUtils.toBoolean(value);
+        if (fieldValue == null && (features & JSONReader.Feature.IgnoreSetNullValue.mask) != 0) {
+            return;
+        }
+        propertyAccessor.setObject(object, fieldValue);
     }
 
     @Override
@@ -49,6 +52,9 @@ final class FieldReaderBool<T, V>
             }
         }
 
+        if (fieldValue == null && (features & JSONReader.Feature.IgnoreSetNullValue.mask) != 0) {
+            return;
+        }
         propertyAccessor.setObject(object, fieldValue);
     }
 

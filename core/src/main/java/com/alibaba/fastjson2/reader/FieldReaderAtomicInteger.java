@@ -28,6 +28,9 @@ class FieldReaderAtomicInteger<T>
 
     @Override
     public void accept(T object, Object value) {
+        if (value == null && (features & JSONReader.Feature.IgnoreSetNullValue.mask) != 0) {
+            return;
+        }
         if (readOnly) {
             if (value != null) {
                 AtomicInteger atomic = (AtomicInteger) propertyAccessor.getObject(object);

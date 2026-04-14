@@ -38,6 +38,10 @@ final class FieldReaderInt64<T, V>
             schema.assertValidate(longValue);
         }
 
+        if (value == null && (features & JSONReader.Feature.IgnoreSetNullValue.mask) != 0) {
+            return;
+        }
+
         propertyAccessor.setObject(object, value);
     }
 
@@ -56,6 +60,10 @@ final class FieldReaderInt64<T, V>
 
         if (schema != null) {
             schema.assertValidate(value);
+        }
+
+        if (value == null && (features & JSONReader.Feature.IgnoreSetNullValue.mask) != 0) {
+            return;
         }
 
         propertyAccessor.setObject(object, value);
